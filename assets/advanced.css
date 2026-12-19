@@ -30,3 +30,23 @@ body[data-page="error"] main {position:relative;}
 }
 @media(max-width:1000px){.hero > .hero-coordinate,body[data-page="error"] main > .hero-coordinate{right:22px;}}
 @media(max-width:700px){.hero > .hero-coordinate,body[data-page="error"] main > .hero-coordinate{top:12px;right:20px;font-size:9px;}}
+
+/* FGS in-simulator showcase, original JPEGs. Existing design retained. */
+[data-local-photo="home"]{--photo:url("fgs/hero-enhanced.png")}
+[data-local-photo="project"]{--photo:url("fgs/fgs-05.jpg")}
+[data-local-photo="media"]{--photo:url("fgs/fgs-22.jpg")}
+[data-local-photo="development"]{--photo:url("fgs/fgs-17.jpg")}
+.hero[data-local-photo="home"]:before{background-position:center 55%}
+.fgs-gallery .gallery-link{aspect-ratio:16/9}
+.fgs-gallery .gallery-link img{object-fit:contain}
+.fgs-gallery figure:not([hidden]):first-child{grid-column:span 1}
+@media(min-width:1001px){.fgs-gallery figure:not([hidden]):first-child{grid-column:span 2}}
+@media(max-width:540px){.fgs-gallery{grid-template-columns:1fr}}
+.timeline-entry .hub-photo{max-width:760px;margin-top:18px}
+
+/* Telegram channel: align four official platform cards at desktop widths. */
+.social-link.telegram svg,.platform-icon.telegram svg{color:#61bce9}
+.network-section .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.contact-section .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.network-section .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.network-section .grid .card:first-child{grid-column:auto}.contact-section .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.network-section .grid,.contact-section .grid{grid-template-columns:1fr}}

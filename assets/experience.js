@@ -35,7 +35,7 @@
     const figures=[...gallery.querySelectorAll('figure')], filters=[...document.querySelectorAll('[data-filter]')], count=document.querySelector('.gallery-count'), dialog=document.querySelector('.lightbox');
     let visible=figures, current=0, opener=null, startX=0;
     const image=dialog.querySelector('img'), cap=dialog.querySelector('.lightbox-caption'), position=dialog.querySelector('.lightbox-index');
-    function updateCount(){count.textContent=`${visible.length} / ${figures.length} ${root.lang==='ru'?'фото':'photos'}`;}
+    function updateCount(){count.textContent=`${visible.length} / ${figures.length} ${root.lang==='ru'?'скриншотов':'screenshots'}`;}
     function show(i){current=(i+visible.length)%visible.length;const f=visible[current],img=f.querySelector('img');image.src=img.src;image.alt=f.querySelector('strong').textContent;cap.textContent=image.alt;position.textContent=`${String(current+1).padStart(2,'0')} / ${String(visible.length).padStart(2,'0')}`;dialog.querySelector('[data-original]').href=img.src;}
     filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));visible=figures.filter(f=>b.dataset.filter==='all'||f.dataset.category===b.dataset.filter);figures.forEach(f=>{f.hidden=!visible.includes(f); if(!f.hidden)f.classList.add('is-visible');});updateCount();}));
     figures.forEach(f=>f.querySelector('a').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!dialog.showModal)return;e.preventDefault();opener=e.currentTarget;show(visible.indexOf(f));dialog.showModal();document.body.style.overflow='hidden';dialog.querySelector('[data-close]').focus();}));
