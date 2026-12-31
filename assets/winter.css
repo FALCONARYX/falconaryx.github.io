@@ -129,3 +129,59 @@ html.winter-season {
 @media print {
   .winter-snow, .winter-drift {display: none !important;}
 }
+
+/* Home-only seasonal greeting • v1.1.6 */
+@font-face {
+  font-family: "FALCONARYX Holiday";
+  src: url("fonts/holiday-cormorant-italic.woff") format("woff");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+.winter-newyear { display: none; }
+.winter-season .hero[data-local-photo="home"] > .winter-newyear {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  top: clamp(74px, 10vh, 104px);
+  right: max(36px, calc((100% - var(--max)) / 2 + 36px));
+  max-width: calc(100% - 72px);
+  text-align: right;
+  padding: 0 3px 13px 0;
+  pointer-events: none;
+}
+.winter-season .winter-newyear-text {
+  display: block;
+  font-family: "FALCONARYX Holiday", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(44px, 5vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  color: #fff1db;
+  text-shadow: 0 2px 7px #07121fe6, 0 0 20px #f9c98a46, 0 0 48px #efd8b52b;
+  white-space: nowrap;
+}
+.winter-season .winter-newyear::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  bottom: 0;
+  width: 49%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e5ad70 43%, #fff0ce 90%, #ffeaca00);
+  box-shadow: 0 0 10px #e5ad7059;
+}
+@media (max-width: 1000px) {
+  .winter-season .hero[data-local-photo="home"] > .winter-newyear { right: 22px; max-width: calc(100% - 44px); }
+}
+@media (max-width: 700px) {
+  .winter-season .hero[data-local-photo="home"] > .winter-newyear { top: 35px; right: 20px; max-width: calc(100% - 40px); padding-bottom: 9px; }
+  .winter-season .winter-newyear-text {font-size: clamp(31px, 8vw, 46px);}
+  .winter-season .hero[data-local-photo="home"] .hero-inner { padding-top: 116px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready:not(.reduce-motion).winter-season .hero[data-local-photo="home"] > .winter-newyear { animation: winter-greeting-arrive 1.3s cubic-bezier(.18,.68,.3,1) .3s both; }
+  @keyframes winter-greeting-arrive { from { opacity: 0; transform: translateY(-8px); } to {opacity: 1; transform: translateY(0);} }
+}
+.winter-season.reduce-motion .winter-newyear { animation: none !important; opacity: 1 !important; transform: none !important; }
