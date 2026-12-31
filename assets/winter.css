@@ -1,0 +1,131 @@
+/* FALCONARYX Winter Edition • v1.1.5
+   Seasonal module. Remove this stylesheet and winter.js (and winter-season
+   from the root element) to return to the original design. */
+html.winter-season {
+  --winter-frost: #d8eaff;
+  --winter-ice: #97bbde;
+}
+.winter-season body {
+  background-image:
+    radial-gradient(ellipse 68% 34rem at 100% 0%, rgba(105, 158, 209, .095), transparent 74%),
+    radial-gradient(ellipse 65% 48rem at 0% 85%, rgba(92, 145, 193, .05), transparent 70%);
+}
+.winter-season .header {
+  border-bottom-color: #a9c8e83b;
+  box-shadow: 0 5px 24px #060e1b50, inset 0 1px 0 #d1e9ff18;
+}
+.winter-season .hero, .winter-season .error-page {
+  border-bottom-color: #a7cbea64;
+}
+.winter-season .hero-inner {
+  /* A subtle cold light, while retaining the studio's original gold accent. */
+  text-shadow: 0 2px 25px #06111e66;
+}
+.winter-season .card,
+.winter-season .panel,
+.winter-season .project-details,
+.winter-season .feature,
+.winter-season .contact-aside {
+  border-color: #94bbdd38;
+}
+.winter-season .card:hover,
+.winter-season .panel:hover {
+  border-color: #c1dfff62;
+}
+.winter-season .image-note {
+  border-top: 1px solid #c7e1f55c;
+}
+.winter-season .winter-ledge:not(.header):not(.hero):not(.error-page):not(.image-note) {
+  position: relative;
+}
+.winter-season .header { position: sticky; }
+.winter-season .hero, .winter-season .error-page { position: relative; }
+/* Snow sits on the surface, not inside the text or interactive controls. These
+   small, asymmetric shapes avoid existing card pseudo-elements and animations. */
+.winter-drift {
+  --drift-w: clamp(76px, 36%, 166px);
+  --drift-h: 14px;
+  position: absolute;
+  display: block;
+  top: -3px;
+  left: 0;
+  width: var(--drift-w);
+  height: var(--drift-h);
+  z-index: 4;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 2px 2px #050e1b44);
+  opacity: .94;
+}
+.winter-drift::before,
+.winter-drift::after {
+  content: "";
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+/* Soft clusters of powder and an irregular, thin overhang. */
+.winter-drift::before {
+  inset: 0;
+  background: linear-gradient(180deg, #f6fbff 0%, #e8f5ff 38%, #c1d9ed 77%, #94b7cf 100%);
+  border-radius: 38% 42% 60% 25% / 34% 42% 78% 45%;
+  clip-path: polygon(0 46%, 4% 32%, 9% 24%, 15% 12%, 20% 10%, 26% 19%,
+    32% 18%, 39% 5%, 46% 7%, 52% 20%, 59% 25%, 66% 16%, 74% 21%,
+    82% 38%, 90% 43%, 95% 52%, 100% 62%, 96% 73%, 89% 76%, 81% 67%,
+    74% 78%, 66% 83%, 59% 73%, 52% 85%, 45% 96%, 38% 91%, 31% 78%,
+    25% 79%, 19% 93%, 12% 99%, 5% 88%, 0 71%);
+  /* Slight directional falloff makes the snow blend into the untouched edge. */
+  -webkit-mask-image: linear-gradient(90deg, #000 0 78%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0 78%, transparent 100%);
+}
+.winter-drift::after {
+  left: 4%; top: 0; width: 62%; height: 55%;
+  background:
+    radial-gradient(ellipse at 12% 72%, #fff 0% 17%, transparent 19%),
+    radial-gradient(ellipse at 35% 64%, #f8fcff 0% 21%, transparent 23%),
+    radial-gradient(ellipse at 67% 64%, #f3faff 0% 22%, transparent 24%),
+    radial-gradient(ellipse at 92% 76%, #eef8ff 0% 14%, transparent 16%);
+  opacity: .85;
+}
+.winter-drift--right {left: auto; right: 0; transform: scaleX(-1);}
+.winter-drift--small {--drift-w: clamp(56px, 28%, 106px); --drift-h: 10px; opacity: .78;}
+.winter-drift--wide {--drift-w: clamp(110px, 28%, 360px); --drift-h: 15px; opacity: .82;}
+.winter-drift--header {--drift-w: clamp(64px, 10%, 155px); --drift-h: 10px; top: auto; bottom: -4px; opacity: .67;}
+.winter-drift--hero {--drift-w: clamp(130px, 25%, 440px); --drift-h: 20px; top: auto; bottom: -6px; opacity: .82;}
+.winter-drift--note {--drift-w: min(45%, 96px); --drift-h: 8px; top: -4px; opacity: .91;}
+/* Overflow-clipped image-led panels still get a narrow snow-topped frame. */
+.winter-season .feature > .winter-drift,
+.winter-season .discover-card > .winter-drift,
+.winter-season .hub-photo > .winter-drift {top: 0;}
+.winter-season footer {
+  border-top-color: #abcde96b;
+  background-image: linear-gradient(180deg, #14233845 0, transparent 100px);
+}
+/* The snowfall is one transparent canvas, never a clickable overlay. Below
+   the sticky header and the native photo viewer, above ordinary content. */
+.winter-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  width: 100%; height: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  contain: strict;
+}
+.winter-snow[hidden], .reduce-motion .winter-snow {display: none !important;}
+@media (max-width: 600px) {
+  .winter-drift {--drift-w: clamp(66px, 31%, 124px); --drift-h: 11px;}
+  .winter-drift--small {--drift-w: clamp(48px, 26%, 89px); --drift-h: 8px;}
+  .winter-drift--wide {--drift-w: clamp(88px, 26%, 210px); --drift-h: 11px;}
+  .winter-drift--header {--drift-w: 64px; --drift-h: 8px;}
+  .winter-drift--hero {--drift-w: clamp(94px, 24%, 180px); --drift-h: 15px;}
+  .winter-drift--note {--drift-w: min(38%, 70px); --drift-h: 7px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .winter-snow {display: none !important;}
+}
+@media print {
+  .winter-snow, .winter-drift {display: none !important;}
+}
